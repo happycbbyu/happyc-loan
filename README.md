@@ -5,28 +5,19 @@
 현금흐름으로 내 집 마련 초기 예산을 점검하는 무료 정적 웹앱입니다. 실제 대출 승인 한도나 안전한 대출액을 보증하지 않습니다. 기존 유료 계산기의 상세 상환방식 비교 기능은 포함하지 않습니다.
 
 
-## GitHub에서 배포하기
+## GitHub Pages에서 배포하기
 
-저장소: https://github.com/happycbbyu/happyc-loan (비공개)
+저장소: https://github.com/happycbbyu/happyc-loan (공개)
+사이트: https://happycbbyu.github.io/happyc-loan/
 
-Vercel 또는 Netlify에서 이 저장소를 연결하면 됩니다. 환경변수와 API 키는 필요 없습니다. 테스트가 통과한 경우에만 `dist`를 배포하도록 설정했습니다.
+GitHub Pages로 정적 파일을 게시합니다. 별도 호스팅 계정, 환경변수, API 키는 필요 없습니다.
 
-| 항목 | 값 |
-| --- | --- |
-| 배포 브랜치 | `main` |
-| 프로젝트 루트 | 저장소 최상위 (`.`) |
-| 프레임워크 | Other / 정적 사이트 |
-| 빌드 명령 | `npm test` |
-| 배포 폴더 | `dist` |
-| Node.js | 22 이상 |
-| 환경변수 | 없음 |
-
-- Vercel: Add New → Project → `happycbbyu/happyc-loan` 가져오기 → 설정 확인 → Deploy. `vercel.json`에 설정이 들어 있습니다.
-- Netlify: 기존 Git 저장소에서 프로젝트 가져오기 → GitHub 저장소 선택 → 설정 확인 → 배포. `netlify.toml`에 설정이 들어 있습니다.
-- 저장소를 연결하려면 각 배포 서비스가 해당 비공개 저장소를 볼 수 있어야 합니다. 저장소 공개 전환은 필요하지 않습니다.
-- 공개 웹사이트 배포는 아직 실행하지 않았습니다. 배포 서비스의 요금과 이용 조건은 계정에서 확인하세요.
-
-이후 소스를 수정하고 `main`에 push하면 연결한 서비스에서 다시 배포됩니다. GitHub Actions에서도 계산 테스트를 실행합니다. 이 워크플로 자체는 웹사이트를 배포하지 않습니다.
+- Settings → Pages → Source는 **GitHub Actions**입니다.
+- `.github/workflows/pages.yml`이 `main` 변경 시 계산 테스트를 실행하고, 통과하면 `dist`를 게시합니다.
+- 수동 재배포: Actions → Deploy GitHub Pages → Run workflow → main.
+- 실패하면 Actions에서 실패한 단계의 로그를 확인하세요. 테스트 실패 시 새 버전을 게시하지 않습니다.
+- HTTPS를 사용하며, 앱의 모든 경로는 상대 경로여서 `/happyc-loan/` 하위에서도 동작합니다.
+- 공개 저장소이므로 소스와 Actions 로그도 공개됩니다. 입력한 재무정보는 저장소에 저장되지 않습니다.
 
 ```powershell
 git clone https://github.com/happycbbyu/happyc-loan.git
@@ -35,9 +26,9 @@ npm test
 npm start
 ```
 
-수정 후에는 `git add`, `git commit`, `git push`를 사용하세요. 비밀키·환경파일·검수용 브라우저 프로필·ZIP·스크린샷은 `.gitignore`에서 제외했습니다. 폰트 파일과 라이선스는 정적 앱 실행에 필요하므로 포함합니다.
+수정 후 `git add`, `git commit`, `git push`로 `main`에 반영하면 자동 배포됩니다. push에는 PC의 GitHub 인증이 필요합니다. 비밀키·환경파일·브라우저 프로필·ZIP·검수 스크린샷은 커밋하지 마세요.
 
-설정 근거: [Vercel 프로젝트 설정](https://vercel.com/docs/project-configuration), [Netlify 파일 기반 설정](https://docs.netlify.com/build/configure-builds/file-based-configuration/).
+배포 설정: [GitHub Pages 사용자 지정 워크플로](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).
 
 ## 2차 개편: 비교하고 직접 결정하는 계산기
 
@@ -96,7 +87,7 @@ npm test
 5. 배포 주소에서 예시 계산 → 입력 수정 → 재계산 → 이미지 생성 → PNG 저장을 확인합니다.
 6. `qa`, `.browser-qa`, `.tools`, 테스트 및 로컬 서버 파일은 공개할 필요가 없습니다. 특히 임시 브라우저 프로필은 업로드하지 마세요.
 
-경로를 모두 상대 경로로 작성하여 하위 디렉터리 배포도 가능합니다. 데이터베이스, 서버 함수, 외부 API 키, CDN, 외부 웹폰트 서비스가 필요하지 않습니다. Pretendard 글꼴과 라이선스를 dist/fonts에 함께 제공합니다. 호스팅 사업자의 요금·사용량 정책은 별도로 확인하세요. 이번 제작에서는 외부 공개 배포를 수행하지 않았습니다.
+경로를 모두 상대 경로로 작성하여 하위 디렉터리 배포도 가능합니다. 데이터베이스, 서버 함수, 외부 API 키, CDN, 외부 웹폰트 서비스가 필요하지 않습니다. Pretendard 글꼴과 라이선스를 dist/fonts에 함께 제공합니다. 호스팅 사업자의 요금·사용량 정책은 별도로 확인하세요. 이 프로젝트는 위 GitHub Pages 주소로 게시합니다.
 
 선택적으로 호스팅 HTTP 헤더에 `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer`, `Content-Security-Policy: frame-ancestors 'none'`를 추가할 수 있습니다. HTML 내 CSP는 별도로 유지하세요.
 
