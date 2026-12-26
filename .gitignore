@@ -1,0 +1,17 @@
+.browser-qa/
+.tools/
+node_modules/
+.hallmark/
+*.zip
+.env
+.env.*
+!.env.example
+.vercel/
+.netlify/
+qa/*.png
+qa/*.jpg
+qa/report*.json
+qa/before/
+*.log
+.DS_Store
+Thumbs.db
